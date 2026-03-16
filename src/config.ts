@@ -23,6 +23,7 @@ class Config {
     this.SECRET_KEY_TWO = process.env.SECRET_KEY_TWO || '';
     this.CLIENT_URL = process.env.CLIENT_URL || '';
     this.SERVER_PORT = parseInt(process.env.SERVER_PORT || '5000', 10);
+    this.REDIS_HOST = process.env.REDIS_HOST || '';
   }
 
   public createLogger(name: string): bunian {

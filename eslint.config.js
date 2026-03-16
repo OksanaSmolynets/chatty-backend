@@ -5,7 +5,7 @@ const prettier = require('eslint-config-prettier');
 
 module.exports = [
   {
-    ignores: ['node_modules', 'dist', 'build']
+    ignores: ['node_modules', 'dist', 'build', 'coverage', '.env', '.env.local', '.env.*.local', '*.log', '.DS_Store', '.cursor']
   },
   {
     files: ['src/**/*.ts'],
