@@ -1,5 +1,6 @@
 import dotenv from 'dotenv';
 import bunian from 'bunyan';
+import cloudinary from 'cloudinary';
 
 dotenv.config();
 
@@ -12,6 +13,9 @@ class Config {
   public readonly CLIENT_URL: string | undefined;
   public readonly SERVER_PORT: number;
   public readonly REDIS_HOST: string | undefined;
+  public readonly CLOUD_NAME: string | undefined;
+  public readonly CLOUD_API_KEY: string | undefined;
+  public readonly CLOUD_API_SECRET: string | undefined;
 
   private readonly DEFAULT_DATABASE_URL = 'mongodb+srv://chatty_user:yBwBPMPh376rYr8D@chatty.tu0mxxw.mongodb.net/?appName=Chatty';
 
@@ -24,6 +28,9 @@ class Config {
     this.CLIENT_URL = process.env.CLIENT_URL || '';
     this.SERVER_PORT = parseInt(process.env.SERVER_PORT || '5000', 10);
     this.REDIS_HOST = process.env.REDIS_HOST || '';
+    this.CLOUD_NAME = process.env.CLOUD_NAME || '';
+    this.CLOUD_API_KEY = process.env.CLOUD_API_KEY || '';
+    this.CLOUD_API_SECRET = process.env.CLOUD_API_SECRET || '';
   }
 
   public createLogger(name: string): bunian {
@@ -36,6 +43,14 @@ class Config {
         throw new Error(`Configuration ${key} is undefined`);
       }
     }
+  }
+
+  public cloudinaryConfig(): void {
+    cloudinary.v2.config({
+      cloud_name: this.CLOUD_NAME,
+      api_key: this.CLOUD_API_KEY,
+      api_secret: this.CLOUD_API_SECRET
+    });
   }
 }
 export default new Config();
