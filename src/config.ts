@@ -17,8 +17,8 @@ class Config {
   public readonly CLOUD_API_KEY: string | undefined;
   public readonly CLOUD_API_SECRET: string | undefined;
 
-  private readonly DEFAULT_DATABASE_URL = 'mongodb+srv://chatty_user:yBwBPMPh376rYr8D@chatty.tu0mxxw.mongodb.net/?appName=Chatty';
-
+  // private readonly DEFAULT_DATABASE_URL = 'mongodb+srv://chatty_user:yBwBPMPh376rYr8D@chatty.tu0mxxw.mongodb.net/?appName=Chatty';
+  private readonly DEFAULT_DATABASE_URL = 'mongodb+srv://chatty_user:yBwBPMPh376rYr8D@chatty.tu0mxxw.mongodb.net/';
   constructor() {
     this.DATABASE_URL = process.env.DATABASE_URL || this.DEFAULT_DATABASE_URL;
     this.JWT_TOKEN = process.env.JWT_TOKEN || '1234';
